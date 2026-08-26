@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email | Omakase UwU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="logo">OMAKASE <span>UwU</span></div>
+    <div class="japanese">おまかせ</div>
+
+    <div class="card form-card">
+
+        <div class="circle-icon">✉️</div>
+
+        <h1>เข้าสู่ระบบ</h1>
+
+        <p class="description">
+            เข้าสู่ระบบด้วย Email
+        </p>
+
+        <div id="error" class="error"></div>
+
+        <form onsubmit="loginEmail(event)">
+
+            <label>Email</label>
+
+            <input
+                id="email"
+                type="email"
+                placeholder="example@email.com"
+            >
+
+            <label>รหัสผ่าน</label>
+
+            <input
+                id="password"
+                type="password"
+                placeholder="รหัสผ่าน"
+            >
+
+            <button class="main-button" type="submit">
+                ยืนยัน
+            </button>
+
+        </form>
+
+        <button class="back-button" onclick="goBack()">
+            ← กลับ
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function loginEmail(event) {
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value.trim();
+
+    const error =
+        document.getElementById("error");
+
+
+    if (email === "") {
+
+        error.textContent = "กรุณากรอก Email";
+        error.style.display = "block";
+
+    }
+
+    else if (password === "") {
+
+        error.textContent = "กรุณากรอกรหัสผ่าน";
+        error.style.display = "block";
+
+    }
+
+    else {
+
+        localStorage.setItem("userEmail", email);
+
+        window.location.href = "booking.html";
+
+    }
+
+}
+
+
+function goBack() {
+
+    window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+</html>
