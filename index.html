@@ -1,1 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omakase UwU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
+<body>
+
+<div class="page">
+
+    <div class="logo">OMAKASE <span>UwU</span></div>
+    <div class="japanese">おまかせ</div>
+    <div class="restaurant">OMAKASE RESTAURANT</div>
+
+    <div class="card">
+
+        <h1>ยินดีต้อนรับ</h1>
+
+        <p class="description">
+            กรุณาเลือกวิธีเข้าสู่ระบบ
+        </p>
+
+        <div class="login-buttons">
+
+            <button class="login-button" onclick="goEmail()">
+                ✉️ Email
+            </button>
+
+            <button class="login-button" onclick="goGoogle()">
+                <b class="google">G</b> Google
+            </button>
+
+        </div>
+
+        <div class="line"></div>
+
+        <p class="small-text">
+            เข้าสู่ระบบเพื่อทำการจองโต๊ะ
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+function goEmail() {
+    window.location.href = "email.html";
+}
+
+function goGoogle() {
+
+    const confirmGoogle =
+        confirm("เข้าสู่ระบบด้วย Google ใช่หรือไม่?");
+
+    if (confirmGoogle) {
+
+        window.location.href = "booking.html";
+
+    } else {
+
+        return;
+
+    }
+}
+
+</script>
+
+</body>
+</html>
