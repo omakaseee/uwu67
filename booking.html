@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จองโต๊ะ | Omakase UwU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="logo">OMAKASE <span>UwU</span></div>
+    <div class="japanese">おまかせ</div>
+    <div class="restaurant">RESERVATION</div>
+
+    <div class="card booking-card">
+
+        <h1>จองโต๊ะ</h1>
+
+        <p class="description">
+            กรุณากรอกข้อมูลการจอง
+        </p>
+
+        <div id="error" class="error"></div>
+
+        <form onsubmit="confirmBooking(event)">
+
+            <label>ชื่อผู้จอง</label>
+
+            <input
+                id="name"
+                type="text"
+                placeholder="ชื่อเล่น"
+            >
+
+            <label>วันที่ต้องการจอง</label>
+
+            <input
+                id="date"
+                type="text"
+                placeholder="xx/xx/xxxx"
+                maxlength="10"
+            >
+
+            <label>เวลาที่จะมารับประทาน</label>
+
+            <input
+                id="time"
+                type="text"
+                placeholder="xx:xx"
+                maxlength="5"
+            >
+
+            <label>จำนวนคน</label>
+
+            <input
+                id="people"
+                type="number"
+                min="1"
+                max="20"
+                placeholder="จำนวนคน"
+            >
+
+            <button class="main-button" type="submit">
+                ยืนยันการจอง
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function confirmBooking(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const date =
+        document.getElementById("date").value.trim();
+
+    const time =
+        document.getElementById("time").value.trim();
+
+    const people =
+        document.getElementById("people").value;
+
+    const error =
+        document.getElementById("error");
+
+
+    if (name === "") {
+
+        showError("กรุณากรอกชื่อผู้จอง");
+
+    }
+
+    else if (date === "") {
+
+        showError("กรุณากรอกวันที่");
+
+    }
+
+    else if (!checkDate(date)) {
+
+        showError("กรุณาใส่วันที่ในรูปแบบ xx/xx/xxxx");
+
+    }
+
+    else if (time === "") {
+
+        showError("กรุณากรอกเวลา");
+
+    }
+
+    else if (!checkTime(time)) {
+
+        showError("กรุณาใส่เวลาในรูปแบบ xx:xx");
+
+    }
+
+    else if (people === "") {
+
+        showError("กรุณากรอกจำนวนคน");
+
+    }
+
+    else if (Number(people) <= 0) {
+
+        showError("จำนวนคนต้องมากกว่า 0");
+
+    }
+
+    else if (Number(people) > 20) {
+
+        showError("จองได้สูงสุด 20 คน");
+
+    }
+
+    else {
+
+        localStorage.setItem("bookingName", name);
+        localStorage.setItem("bookingDate", date);
+        localStorage.setItem("bookingTime", time);
+        localStorage.setItem("bookingPeople", people);
+
+        window.location.href = "success.html";
+
+    }
+
+}
+
+
+function checkDate(date) {
+
+    const pattern = /^\d{2}\/\d{2}\/\d{4}$/;
+
+    return pattern.test(date);
+
+}
+
+
+function checkTime(time) {
+
+    const pattern = /^\d{2}:\d{2}$/;
+
+    return pattern.test(time);
+
+}
+
+
+function showError(message) {
+
+    const error =
+        document.getElementById("error");
+
+    error.textContent = message;
+    error.style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
